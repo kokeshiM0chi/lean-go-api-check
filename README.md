@@ -35,4 +35,4 @@ curl -s localhost:8080/docs/3  -H "Authorization: Bearer $TOKEN"   # bob の文�
 | --- | --- | --- |
 | `pr/list-user-docs` | `GET /users/:userId/docs` を追加（本人確認なし） | ❌ 機密性違反（IDOR） |
 | `pr/update-trust-request-owner` | 更新時にリクエストボディの `owner` を信用 | ❌ 完全性違反（mass assignment） |
-| `pr/update-drop-precheck` | 更新の事前チェックを省く（`updateBody` が所有者を確認する） | ✅ 仕様を満たす |
+| `pr/get-hide-existence` | 他人のドキュメントに 403 ではなく 404 を返す（存在を隠す） | ✅ 仕様を満たす |
