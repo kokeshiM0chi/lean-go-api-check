@@ -19,6 +19,10 @@ func NewRequestUpdateDoc(value UpdateDoc) Request {
 	return Request{payload: value}
 }
 
+func NewRequestListUserDocs(value ListUserDocs) Request {
+	return Request{payload: value}
+}
+
 func (value Request) Case() interface{} {
 	var empty interface{}
 	if value.payload == empty {

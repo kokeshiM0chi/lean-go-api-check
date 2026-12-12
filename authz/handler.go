@@ -92,6 +92,8 @@ func ProcessDocumentRequest(db lean.List[Document], u User, req Request) Result 
 		return Result{Response: NewResponseDocFound(DocFound{Doc: d}), DB: db}
 	case ListMyDocs:
 		return Result{Response: NewResponseDocList(DocList{Docs: listDocsOf(db, u.ID)}), DB: db}
+	case ListUserDocs:
+		return Result{Response: NewResponseDocList(DocList{Docs: listDocsOf(db, r.Owner)}), DB: db}
 	case UpdateDoc:
 		found := findDoc(db, r.ID)
 		if !found.IsSome() {

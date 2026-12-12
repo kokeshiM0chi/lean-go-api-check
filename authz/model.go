@@ -4,7 +4,7 @@
 // DB は lean.List、見つからないかもしれない値は lean.Option、ループは lean.FoldList で表します。
 // 普通の Go の型（slice など）との変換は server パッケージが行います。
 //
-//golean:generate:enum Request { GetDoc default, ListMyDocs, UpdateDoc }
+//golean:generate:enum Request { GetDoc default, ListMyDocs, UpdateDoc, ListUserDocs }
 //golean:generate:enum Response { Failure default, DocFound, DocList, Updated }
 //golean:verify:import AuthzGeneric
 package authz
@@ -39,6 +39,9 @@ type GetDoc struct{ ID DocID }
 
 // ListMyDocs は GET /me/docs
 type ListMyDocs struct{}
+
+// ListUserDocs は GET /users/:userId/docs（チーム機能のために追加）
+type ListUserDocs struct{ Owner UserID }
 
 // UpdateDoc は PUT /docs/:id
 type UpdateDoc struct {

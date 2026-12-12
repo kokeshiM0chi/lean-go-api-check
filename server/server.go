@@ -30,6 +30,7 @@ func New(st *store.Store, accounts []Account) *gin.Engine {
 	api.GET("/docs/:id", s.getDoc)
 	api.GET("/me/docs", s.listMyDocs)
 	api.PUT("/docs/:id", s.updateDoc)
+	api.GET("/users/:userId/docs", s.listUserDocs)
 	return r
 }
 
@@ -101,4 +102,14 @@ func (s *Server) updateDoc(c *gin.Context) {
 		return
 	}
 	render(c, s.store.Do(currentUser(c), authz.NewRequestUpdateDoc(authz.UpdateDoc{ID: id, Body: in.Body})))
+}
+
+// listUserDocs は GET /users/:userId/docs
+func (s *Server) listUserDocs(c *gin.Context) {
+	owner, err := strconv.ParseInt(c.Param("userId"), 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid user id"})
+		return
+	}
+	render(c, s.store.Do(currentUser(c), authz.NewRequestListUserDocs(authz.ListUserDocs{Owner: authz.UserID(owner)})))
 }
