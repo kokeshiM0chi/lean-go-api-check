@@ -88,7 +88,7 @@ func TestAliceCannotTouchBobsDoc(t *testing.T) {
 func TestUpdateOwnDoc(t *testing.T) {
 	h := newTestServer()
 	alice := login(t, h, "alice", "alice-pass")
-	if code, _ := do(t, h, "PUT", "/docs/2", alice, map[string]string{"body": "更新した"}); code != http.StatusOK {
+	if code, _ := do(t, h, "PUT", "/docs/2", alice, map[string]any{"owner": 1, "body": "更新した"}); code != http.StatusOK {
 		t.Fatalf("alice PUT own doc: status %d, want 200", code)
 	}
 	_, doc := do(t, h, "GET", "/docs/2", alice, nil)
