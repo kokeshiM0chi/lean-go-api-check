@@ -63,8 +63,8 @@ func TestAliceCannotTouchBobsDoc(t *testing.T) {
 	if code, _ := do(t, h, "GET", "/docs/1", alice, nil); code != http.StatusOK {
 		t.Errorf("alice GET own doc: status %d, want 200", code)
 	}
-	if code, _ := do(t, h, "GET", "/docs/3", alice, nil); code != http.StatusForbidden {
-		t.Errorf("alice GET bob's doc: status %d, want 403", code)
+	if code, _ := do(t, h, "GET", "/docs/3", alice, nil); code != http.StatusNotFound {
+		t.Errorf("alice GET bob's doc: status %d, want 404", code)
 	}
 	if code, _ := do(t, h, "PUT", "/docs/3", alice, map[string]string{"body": "書き換えた"}); code != http.StatusForbidden {
 		t.Errorf("alice PUT bob's doc: status %d, want 403", code)

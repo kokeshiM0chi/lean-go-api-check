@@ -87,7 +87,8 @@ func ProcessDocumentRequest(db lean.List[Document], u User, req Request) Result 
 		}
 		d := found.UnwrapOr(Document{ID: 0, Owner: 0, Title: "", Body: ""})
 		if d.Owner != u.ID {
-			return failure(Forbidden, db)
+			// 他人のドキュメントは「存在しない」ことにして、存在自体を漏らさない
+			return failure(NotFound, db)
 		}
 		return Result{Response: NewResponseDocFound(DocFound{Doc: d}), DB: db}
 	case ListMyDocs:
