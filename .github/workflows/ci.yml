@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generated Go and Lean files are up to date
+        run: |
+          go tool go-lean generate ./authz
+          go tool go-lean transpile ./authz
+          git diff --exit-code
+      - name: Prove the authorization spec (go-lean verify)
+        run: go tool go-lean verify ./authz
+      - name: Go tests
+        run: go test ./...

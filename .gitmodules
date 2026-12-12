@@ -1,0 +1,3 @@
+[submodule "vendor/lean-sample"]
+	path = third_party/lean-sample
+	url = https://github.com/kokeshiM0chi/lean-sample.git

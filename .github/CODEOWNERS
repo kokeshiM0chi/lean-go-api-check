@@ -1,0 +1,6 @@
+# 仕様と検査の仕組みの変更には、仕様オーナーのレビューを必須にする
+/spec/                @kokeshiM0chi
+/authz/spec.go        @kokeshiM0chi
+/lakefile.toml        @kokeshiM0chi
+/third_party/         @kokeshiM0chi
+/.github/             @kokeshiM0chi

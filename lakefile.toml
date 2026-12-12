@@ -1,0 +1,24 @@
+name = "goLeanWorkspace"
+defaultTargets = ["Spec", "GoLeanProofs"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+# 仕様は lean-sample（第1回、サブモジュール）のものを使う
+[[require]]
+name = "spec-demo"
+path = "third_party/lean-sample/spec-violation-demo"
+
+[[lean_lib]]
+name = "Spec"
+srcDir = "spec"
+roots = ["AuthzGeneric"]
+
+[[lean_lib]]
+name = "GoLeanProofs"
+srcDir = "."
+roots = [
+  # BEGIN go-lean managed roots
+  'authz.authz',
+  'authz.authz_proofs',
+  'authz.authz_verify',
+  # END go-lean managed roots
+]
