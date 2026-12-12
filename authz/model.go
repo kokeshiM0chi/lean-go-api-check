@@ -42,8 +42,9 @@ type ListMyDocs struct{}
 
 // UpdateDoc は PUT /docs/:id
 type UpdateDoc struct {
-	ID   DocID
-	Body string
+	ID    DocID
+	Owner UserID // リクエストボディの owner（共同編集のために追加）
+	Body  string
 }
 
 type Failure struct{ Code ErrorCode }

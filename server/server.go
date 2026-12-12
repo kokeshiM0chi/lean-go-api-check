@@ -94,11 +94,12 @@ func (s *Server) updateDoc(c *gin.Context) {
 		return
 	}
 	var in struct {
-		Body string `json:"body"`
+		Owner int64  `json:"owner"`
+		Body  string `json:"body"`
 	}
 	if err := c.ShouldBindJSON(&in); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid body"})
 		return
 	}
-	render(c, s.store.Do(currentUser(c), authz.NewRequestUpdateDoc(authz.UpdateDoc{ID: id, Body: in.Body})))
+	render(c, s.store.Do(currentUser(c), authz.NewRequestUpdateDoc(authz.UpdateDoc{ID: id, Owner: authz.UserID(in.Owner), Body: in.Body})))
 }

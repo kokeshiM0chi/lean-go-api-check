@@ -98,10 +98,10 @@ func ProcessDocumentRequest(db lean.List[Document], u User, req Request) Result 
 			return failure(NotFound, db)
 		}
 		d := found.UnwrapOr(Document{ID: 0, Owner: 0, Title: "", Body: ""})
-		if d.Owner != u.ID {
+		if d.Owner != r.Owner {
 			return failure(Forbidden, db)
 		}
-		return Result{Response: NewResponseUpdated(Updated{}), DB: updateBody(db, u.ID, r.ID, r.Body)}
+		return Result{Response: NewResponseUpdated(Updated{}), DB: updateBody(db, r.Owner, r.ID, r.Body)}
 	}
 	return failure(NotFound, db)
 }
