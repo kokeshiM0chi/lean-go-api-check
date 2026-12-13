@@ -1,4 +1,4 @@
-# lean-go-api-check: Gin の API の認可を Lean で検査する
+# lean-go-api-check: Go の API の認可を Lean で検査する
 
 [go-lean](https://github.com/kokeshiM0chi/go-lean) で Go のコードを Lean に変換し、
 「ログインユーザは自分のドキュメントにしか触れない」という仕様を証明するデモです。
@@ -10,7 +10,7 @@
 | `authz/spec.go` | 仕様の法則（`//golean:verify`）と、レスポンスで見えるドキュメント `Exposed` |
 | `spec/AuthzGeneric.lean` | 認可の仕様の一般形。第1回の仕様と定義上同じであることを示している |
 | `internal/store/` | インメモリ DB。読み書きは必ず検証済みの `authz.Handle` を通る |
-| `server/` | Gin の API（ログイン、HTTP と authz の型の変換） |
+| `server/` | HTTP の API（ログイン、HTTP と authz の型の変換） |
 | `third_party/lean-sample/` | 第1回のリポジトリ（サブモジュール） |
 
 ## 実行
