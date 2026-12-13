@@ -1,7 +1,7 @@
 // Package server は Gin で書いたドキュメント管理 API です。
 //
 // ここでは認証（ログイン）と、HTTP と authz の型の変換だけを行います。
-// 「誰がどのドキュメントに触れてよいか」という認可は、Lean で検証済みの authz.Handle が決めます。
+// 「誰がどのドキュメントに触れてよいか」という認可は、Lean で検証済みの authz.ProcessDocumentRequest が決めます。
 package server
 
 import (

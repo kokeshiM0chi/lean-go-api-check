@@ -1,10 +1,10 @@
 import «authz».«authz»
 
 /-!
-# 証明: go-lean が Go から生成した Handle が、認可の仕様を満たすこと
+# 証明: go-lean が Go から生成した ProcessDocumentRequest が、認可の仕様を満たすこと
 
 ループ（`lean.FoldList`）は Lean では `List.foldl` になります。
-各ループについて「何が保たれるか」を補題として示し、最後に `Handle` の場合分けで仕様を示します。
+各ループについて「何が保たれるか」を補題として示し、最後に `ProcessDocumentRequest` の場合分けで仕様を示します。
 -/
 namespace GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».Proofs
 
@@ -53,9 +53,9 @@ theorem updateStep_eq (x : Document) (s : «updateState») :
   | cons x xs ih =>
     simp only [List.foldl]; rw [ih, updateStep_eq]; simp
 
-/-- 証明で展開する定義（Handle から呼ばれる関数） -/
+/-- 証明で展開する定義（ProcessDocumentRequest から呼ばれる関数） -/
 macro "unfold_handle" : tactic => `(tactic|
-  simp only [«Handle», «failure», «listDocsOf», «updateBody», reverse_eq, «fold».list,
+  simp only [«ProcessDocumentRequest», «failure», «listDocsOf», «updateBody», reverse_eq, «fold».list,
     owned_out, update_out, List.reverse_append, List.reverse_reverse, List.reverse_nil,
     List.nil_append, List.append_nil] at *)
 

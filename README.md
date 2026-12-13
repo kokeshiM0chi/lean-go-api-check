@@ -9,7 +9,7 @@
 | `authz/` | 認可のコア（go-lean の対応範囲の Go）。`authz.lean` は go-lean が生成した Lean モデル、`authz_proofs.lean` が証明 |
 | `authz/spec.go` | 仕様の法則（`//golean:verify`）と、レスポンスで見えるドキュメント `Exposed` |
 | `spec/AuthzGeneric.lean` | 認可の仕様の一般形。第1回の仕様と定義上同じであることを示している |
-| `internal/store/` | インメモリ DB。読み書きは必ず検証済みの `authz.Handle` を通る |
+| `internal/store/` | インメモリ DB。読み書きは必ず検証済みの `authz.ProcessDocumentRequest` を通る |
 | `server/` | HTTP の API（ログイン、HTTP と authz の型の変換） |
 | `third_party/lean-sample/` | 第1回のリポジトリ（サブモジュール） |
 

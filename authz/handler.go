@@ -71,14 +71,14 @@ func updateBody(db lean.List[Document], owner UserID, id DocID, body string) lea
 	return reverse(lean.FoldList(db, initial, updateStep).Out)
 }
 
-// ---- Handle: API の本体 ----
+// ---- ProcessDocumentRequest: ドキュメント API のリクエストを、認可したうえで処理する ----
 
 func failure(code ErrorCode, db lean.List[Document]) Result {
 	return Result{Response: NewResponseFailure(Failure{Code: code}), DB: db}
 }
 
-// Handle は認証済みのユーザ u からのリクエストを処理し、レスポンスと更新後の DB を返す。
-func Handle(db lean.List[Document], u User, req Request) Result {
+// ProcessDocumentRequest は認証済みのユーザ u からのリクエストを処理し、レスポンスと更新後の DB を返す。
+func ProcessDocumentRequest(db lean.List[Document], u User, req Request) Result {
 	switch r := req.Case().(type) {
 	case GetDoc:
 		found := findDoc(db, r.ID)

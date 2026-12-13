@@ -5,12 +5,12 @@
 -- confidentiality :
 --   AuthzGeneric.Confidentiality
 --   (fun (d : Document) => d.«field:Owner») (fun (u : User) => u.«field:ID») Exposed
---   (fun db u req => ((Handle db u req).«field:Response», (Handle db u req).«field:DB»))
+--   (fun db u req => ((ProcessDocumentRequest db u req).«field:Response», (ProcessDocumentRequest db u req).«field:DB»))
 --
 -- integrity :
 --   AuthzGeneric.Integrity
 --   (fun (d : Document) => d.«field:Owner») (fun (u : User) => u.«field:ID»)
---   (fun db u req => ((Handle db u req).«field:Response», (Handle db u req).«field:DB»))
+--   (fun db u req => ((ProcessDocumentRequest db u req).«field:Response», (ProcessDocumentRequest db u req).«field:DB»))
 
 import Std
 import «AuthzGeneric»
@@ -116,7 +116,7 @@ inductive «Request» where
   | «ListMyDocs» (payload : _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«ListMyDocs»)
   | «UpdateDoc» (payload : _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«UpdateDoc»)
 
-def «Handle» («local:0» : (_root_.List _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Document»)) («local:1» : _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«User») («local:2» : _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Request») : _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Result» :=
+def «ProcessDocumentRequest» («local:0» : (_root_.List _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Document»)) («local:1» : _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«User») («local:2» : _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Request») : _root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Result» :=
   (match «local:2» with | .«GetDoc» «local:4» => (let «local:5» := (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«findDoc» «local:0» («local:4»).«field:ID»); (if (!(_root_.Option.isSome «local:5»)) then (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«failure» (0 : _root_.UInt8) «local:0») else (let «local:6» := (_root_.Option.getD «local:5» (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Document».mk (0 : _root_.Int64) (0 : _root_.Int64) ([] : (_root_.List _root_.UInt8)) ([] : (_root_.List _root_.UInt8)))); (if (_root_.Decidable.decide ((«local:6»).«field:Owner» ≠ («local:1»).«field:ID»)) then (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«failure» (1 : _root_.UInt8) «local:0») else (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Result».mk (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Response».«DocFound» (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«DocFound».mk «local:6»)) «local:0»))))) | .«ListMyDocs» _ => (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Result».mk (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Response».«DocList» (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«DocList».mk (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«listDocsOf» «local:0» («local:1»).«field:ID»))) «local:0») | .«UpdateDoc» «local:8» => (let «local:9» := (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«findDoc» «local:0» («local:8»).«field:ID»); (if (!(_root_.Option.isSome «local:9»)) then (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«failure» (0 : _root_.UInt8) «local:0») else (let «local:10» := (_root_.Option.getD «local:9» (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Document».mk (0 : _root_.Int64) (0 : _root_.Int64) ([] : (_root_.List _root_.UInt8)) ([] : (_root_.List _root_.UInt8)))); (if (_root_.Decidable.decide ((«local:10»).«field:Owner» ≠ («local:1»).«field:ID»)) then (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«failure» (1 : _root_.UInt8) «local:0») else (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Result».mk (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Response».«Updated» (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«Updated».mk)) (_root_.GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».«updateBody» «local:0» («local:1»).«field:ID» («local:8»).«field:ID» («local:8»).«field:Body»)))))))
 
 abbrev «UserID» : Type := _root_.Int64
@@ -141,11 +141,11 @@ set_option autoImplicit false
 def «confidentiality» : Prop :=
   AuthzGeneric.Confidentiality
   (fun (d : Document) => d.«field:Owner») (fun (u : User) => u.«field:ID») Exposed
-  (fun db u req => ((Handle db u req).«field:Response», (Handle db u req).«field:DB»))
+  (fun db u req => ((ProcessDocumentRequest db u req).«field:Response», (ProcessDocumentRequest db u req).«field:DB»))
 
 def «integrity» : Prop :=
   AuthzGeneric.Integrity
   (fun (d : Document) => d.«field:Owner») (fun (u : User) => u.«field:ID»)
-  (fun db u req => ((Handle db u req).«field:Response», (Handle db u req).«field:DB»))
+  (fun db u req => ((ProcessDocumentRequest db u req).«field:Response», (ProcessDocumentRequest db u req).«field:DB»))
 
 end GoLean.«github.com/kokeshiM0chi/lean-go-api-check/authz».Laws

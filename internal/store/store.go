@@ -1,7 +1,7 @@
 // Package store はインメモリの DB です。
 //
 // DB はこのパッケージの外から直接は触れません。読み書きは必ず Do を通り、
-// Do は検証済みの authz.Handle だけを呼びます。HTTP 層に認可ロジックを書けない構造にしています。
+// Do は検証済みの authz.ProcessDocumentRequest だけを呼びます。HTTP 層に認可ロジックを書けない構造にしています。
 package store
 
 import (
@@ -25,11 +25,11 @@ func New(docs []authz.Document) *Store {
 	return &Store{db: db}
 }
 
-// Do は認証済みのユーザ u のリクエストを authz.Handle で処理し、DB を更新します。
+// Do は認証済みのユーザ u のリクエストを authz.ProcessDocumentRequest で処理し、DB を更新します。
 func (s *Store) Do(u authz.User, req authz.Request) authz.Response {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	result := authz.Handle(s.db, u, req)
+	result := authz.ProcessDocumentRequest(s.db, u, req)
 	s.db = result.DB
 	return result.Response
 }

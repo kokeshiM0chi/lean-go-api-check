@@ -6,7 +6,7 @@ import "github.com/frederik-jatzkowski/go-lean/pkg/lean"
 //
 // 仕様そのもの（機密性と完全性）は spec/AuthzGeneric.lean にあり、
 // 第1回（lean-sample）の仕様 SpecDemo.Auth.AuthzSpec の一般形です。
-// 下の法則は、それを go-lean が生成した型と Handle に当てはめたものです。
+// 下の法則は、それを go-lean が生成した型と ProcessDocumentRequest に当てはめたものです。
 
 // Exposed はレスポンスでユーザに見えるドキュメントを返します。
 //
@@ -15,10 +15,10 @@ import "github.com/frederik-jatzkowski/go-lean/pkg/lean"
 //
 //golean:verify confidentiality : AuthzGeneric.Confidentiality
 //golean:verify+   (fun (d : Document) => d.«field:Owner») (fun (u : User) => u.«field:ID») Exposed
-//golean:verify+   (fun db u req => ((Handle db u req).«field:Response», (Handle db u req).«field:DB»))
+//golean:verify+   (fun db u req => ((ProcessDocumentRequest db u req).«field:Response», (ProcessDocumentRequest db u req).«field:DB»))
 //golean:verify integrity : AuthzGeneric.Integrity
 //golean:verify+   (fun (d : Document) => d.«field:Owner») (fun (u : User) => u.«field:ID»)
-//golean:verify+   (fun db u req => ((Handle db u req).«field:Response», (Handle db u req).«field:DB»))
+//golean:verify+   (fun db u req => ((ProcessDocumentRequest db u req).«field:Response», (ProcessDocumentRequest db u req).«field:DB»))
 func Exposed(r Response) lean.List[Document] {
 	switch v := r.Case().(type) {
 	case Failure:
